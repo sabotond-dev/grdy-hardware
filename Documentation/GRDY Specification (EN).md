@@ -57,7 +57,7 @@ There are two, for two purposes:
 
 | Opening | Size | Place |
 | --- | --- | --- |
-| Keys | 19.8 square, as on VSN1 | x -38.81 and -12.94, y ±12.94 and ±38.81 |
+| Keys | 19.8 square for the print, 19.0 on FP-GRDY as on the panels of VSN1 | x -38.81 and -12.94, y ±12.94 and ±38.81 |
 | Crank | 25.2 round | (25, 0) |
 | Display | 25.6 x 8 | (16.8, 43.6) |
 | Drone buttons | 10.5 x 5.4 | (43.3, 32.4) |
