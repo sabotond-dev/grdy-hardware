@@ -1,0 +1,123 @@
+name: "electrical_boards"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/electrical_boards.yml'
+      - '.github/workflows/deploy_nightly_release.yml'
+      - '.github/workflows/convert_bottom_position.py'
+      - 'Electrical/Design/**'
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # Fast pre-flight gate: every design must have front AND back silkscreen.
+  # An empty silk layer makes the manufacturer suspect a bad gerber export and
+  # delays production, so if any board fails this the whole matrix is skipped,
+  # no gerbers are exported until the silkscreen is fixed.
+  silkscreen-check:
+    name: silkscreen gate
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Check silkscreen layers
+      run: ./Electrical/Design/check_silkscreen.sh
+
+  generate-artifacts:
+    name: kicad export
+    needs: silkscreen-check
+    runs-on: ubuntu-latest
+    container: "ghcr.io/inti-cmnb/kicad10_auto_full:dev"
+    strategy:
+      fail-fast: false
+      matrix:
+        board:
+        - 'FP-GRDY'
+        - 'PCBA-GRDY'
+
+    steps:
+    - uses: actions/checkout@v2
+
+    # The image moves, so the file is looked up instead of named with its Python version.
+    - name: Patch kibot ibom regression
+      run: |
+        FILE=$(find / -path '*/kibot/kicad/v5_sch.py' -not -path '/proc/*' 2>/dev/null | head -n 1)
+        echo "kibot: ${FILE:-not found}"
+        [ -z "$FILE" ] || sed -i 's/if hasattr(c, .parent_sheet.):/if hasattr(c, "parent_sheet") and c.parent_sheet is not None:/' "$FILE"
+
+    - name: Run PCB stuff
+      run: |
+        make -C Electrical/Design/${{ matrix.board }}
+
+    - name: Print errors
+      if: ${{ always() }}
+      run: |
+        FILE=Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}-drc.html
+        if [ -f "$FILE" ]; then
+          cat "$FILE"
+        else
+          echo "DRC file for ${{ matrix.board }} does not exist."
+        fi
+        cat Electrical/Design/${{ matrix.board }}/kibot_error.log
+
+    - name: Set Date
+      run: echo "action_date=$(date +'%Y-%m-%d-%H%M')" >> $GITHUB_ENV
+
+    - name: Convert position file
+      run: |
+        FILE=Electrical/Design/${{ matrix.board }}/mfg-bot/mfg/${{ matrix.board }}-both_pos.csv
+        if [ -f "$FILE" ]; then
+          python3 .github/workflows/convert_bottom_position.py ../../$FILE ../../Electrical/Design/${{ matrix.board }}/mfg-bot/mfg/${{ matrix.board }}-both_pos_fixed.csv
+          rm $FILE
+        fi
+  
+    - name: Zipping gerber
+      if: ${{ startsWith(matrix.board, 'FP-') }}
+      uses: vimtor/action-zip@v1
+      with:
+        files: Electrical/Design/${{ matrix.board }}/mfg-bot/JLCPCB
+        dest: Electrical/Design/${{ matrix.board }}/mfg-bot/mfg/${{ matrix.board }}-gerber.zip
+
+    - name: Rename pdf files and removing non-zipped gerber files
+      run: |
+        [ -f Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}-erc.html ] && mv Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}-erc.html Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_erc.html || true
+        FILE=Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}-drc.html
+        if [ -f "$FILE" ]; then
+          mv Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}-drc.html Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_drc.html
+        else
+          echo "DRC file for ${{ matrix.board }} does not exist."
+        fi
+        [ -f Electrical/Design/${{ matrix.board }}/mfg-bot/Schematic.pdf ] && mv Electrical/Design/${{ matrix.board }}/mfg-bot/Schematic.pdf Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_Schematic.pdf || true
+        [ -f Electrical/Design/${{ matrix.board }}/mfg-bot/PCB_Top.pdf ] && mv Electrical/Design/${{ matrix.board }}/mfg-bot/PCB_Top.pdf Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_PCB_Top.pdf || true
+        [ -f Electrical/Design/${{ matrix.board }}/mfg-bot/PCB_Bottom.pdf ] && mv Electrical/Design/${{ matrix.board }}/mfg-bot/PCB_Bottom.pdf Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_PCB_Bottom.pdf || true
+        [ -f Electrical/Design/${{ matrix.board }}/mfg-bot/kibot_errors.filter ] && mv Electrical/Design/${{ matrix.board }}/mfg-bot/kibot_errors.filter Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_kibot_errors.filter || true
+        [ -f Electrical/Design/${{ matrix.board }}/kibot_error.log ] && mv Electrical/Design/${{ matrix.board }}/kibot_error.log Electrical/Design/${{ matrix.board }}/mfg-bot/${{ matrix.board }}_kibot_error.log || true
+        
+        rm -rf Electrical/Design/${{ matrix.board }}/mfg-bot/JLCPCB
+
+    - name: Upload results
+      if: ${{ always() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: "result_${{ matrix.board }}_${{ env.action_date }}"
+        path: |
+          Electrical/Design/${{ matrix.board }}/mfg-bot/
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_drc.html
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_erc.html
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_kibot_error.log
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_kibot_errors.filter
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*blender*.png
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_PCB_Top.pdf
+          !Electrical/Design/${{ matrix.board }}/mfg-bot/*_PCB_Bottom.pdf
+        if-no-files-found: warn
+
+  deploy-results:
+    needs: generate-artifacts
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy_nightly_release.yml
+    with:
+      release_name: "Nightly Electrical"
+      tag_name: "nightly-electrical"
+    secrets: inherit

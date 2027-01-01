@@ -1,0 +1,55 @@
+# PCBA-GENERIC.kibot.yaml, cut down for designs that have a schematic and no board yet
+kibot:
+  version: 1
+
+preflight:
+  erc: true
+  set_text_variables:
+    - name: HASH
+      command: "git rev-parse --short HEAD"
+    - name: DATE
+      command: "git show -s --date=format:'%Y-%m-%d' --format=%cd"
+
+global:
+  output: '%f-%i.%x'
+
+filters:
+  - name: 'exclude_any'
+    type: 'generic'
+    comment: 'Exclude logos, testpoints, fiducials and power'
+    exclude_any:
+      - column: Reference
+        regex: '^(G|#|TP).*'
+      - column: Value
+        regex: '^.*(\(NF\)).*'
+
+outputs:
+  - name: 'print_sch'
+    comment: "Print schematic (PDF)"
+    type: pdf_sch_print
+    dir: .
+    options:
+      output: Schematic.pdf
+
+  - name: 'bom_csv'
+    comment: "Bill of Materials in CSV format"
+    type: bom
+    dir: mfg
+    options:
+      format: CSV
+      columns:
+        - field: Quantity Per PCB
+          name: Qty
+        - field: References
+          name: Designator
+        - field: Value
+          name: Comment
+        - field: Source
+          name: Source
+      dnf_filter: 'exclude_any'
+      exclude_filter: 'exclude_any'
+      ref_separator: ','
+      csv:
+        hide_pcb_info: true
+        hide_stats_info: true
+        quote_all: true

@@ -1,0 +1,10 @@
+Category,Quantity,References,Value,Stock Code,PCB Package
+Modules,1,A103,PCBA-VSNX without wheel and screen,,PCBA-VSNX
+Modules,4,A106,PCBA-INTERFACE,,PCBA-INTERFACE
+Modules,1,A102,AS5600 angle sensor board with magnet D4x2,HESTORE 100.463.14,PCB 23x23
+Modules,1,A104,GY-PCM5102 sound board,HESTORE 100.433.41,PCB 17x31
+Modules,1,A105,MPR121 touch board,elektrobot.hu 5105,PCB 20.5x30.5
+Modules,1,A101,SSD1306 display 128x32 0.91 inch,HESTORE 100.403.88,PCB 38x12
+Modules,1,J102,Touch strip,PLASTIC_GRDY_STRIP_PLATE,
+Miscellaneous,1,J101,J PJ-320D,HESTORE 100.427.67,SMT-JACK-PJ320D
+Miscellaneous,2,SW101-SW102,SW TS-1061B,HESTORE 100.419.97,SMT-BUTTON-TS1061B
