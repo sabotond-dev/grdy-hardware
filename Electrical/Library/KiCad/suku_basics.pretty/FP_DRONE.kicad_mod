@@ -1,0 +1,141 @@
+(footprint "FP_DRONE"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Opening for two PLASTIC_GRDY_DRONE_BUTTON")
+	(tags "grdy front panel")
+	(property "Reference" "REF**"
+		(at 0 5 0)
+		(layer "B.SilkS")
+		(uuid "51669818-e480-4452-ac74-16d8cbe7b810")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Value" "FP_DRONE"
+		(at 0 11.3 0)
+		(layer "F.Fab")
+		(uuid "49ec952d-cf48-47ac-a7aa-2945c7b02a92")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ab06dce2-57fe-40e8-a846-972975c8e0c6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eee547a7-4196-4d5b-ae48-dc599d39f345")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_arc
+		(start -5.25 -1.9)
+		(mid -5.015685 -2.465685)
+		(end -4.45 -2.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a564d0bc-d5af-41c1-a241-de0c5092d4c5")
+	)
+	(fp_arc
+		(start 4.45 -2.7)
+		(mid 5.015685 -2.465685)
+		(end 5.25 -1.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "6a92c945-315c-40be-a93b-74e52b40373b")
+	)
+	(fp_arc
+		(start 5.25 1.9)
+		(mid 5.015685 2.465685)
+		(end 4.45 2.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "981d79c6-2489-4841-aefe-a365cb544ce0")
+	)
+	(fp_arc
+		(start -4.45 2.7)
+		(mid -5.015685 2.465685)
+		(end -5.25 1.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "49da988b-eefc-4cac-aa90-a9af0a37ec0f")
+	)
+	(fp_line
+		(start -4.45 -2.7)
+		(end 4.45 -2.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "80748625-ceb9-4d34-a442-d472acd3913d")
+	)
+	(fp_line
+		(start 5.25 -1.9)
+		(end 5.25 1.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "29525460-21c7-44c5-a778-4e0b0a3a2d28")
+	)
+	(fp_line
+		(start 4.45 2.7)
+		(end -4.45 2.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "affa247b-dbf5-4fa1-aa77-a146b2fd74b1")
+	)
+	(fp_line
+		(start -5.25 1.9)
+		(end -5.25 -1.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "683ee861-5511-4e84-a5b4-bc3ca66baf7c")
+	)
+	(embedded_fonts no)
+)

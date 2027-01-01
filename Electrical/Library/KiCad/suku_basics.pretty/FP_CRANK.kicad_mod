@@ -1,0 +1,79 @@
+(footprint "FP_CRANK"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Opening for the bearing tower of PLASTIC_GRDY_CRANK_BLOCK, the wheel turns above it")
+	(tags "grdy front panel")
+	(property "Reference" "REF**"
+		(at 0 14.5 0)
+		(layer "B.SilkS")
+		(uuid "acab31ad-68eb-43ee-a0dd-0bcb630e1535")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Value" "FP_CRANK"
+		(at 0 20.8 0)
+		(layer "F.Fab")
+		(uuid "9d86ad31-3177-4f03-a34c-3c49d0eb1c91")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3b6f8940-6cf5-4471-ae2e-316185ac6cc7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f4eb8a6d-bde4-4e95-aa17-5b945a73ff9a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 12.6 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "22f8f00e-6adf-49d0-ad15-2b3078d2f26f")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 26 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "e3548163-1916-4dfc-a75a-bb2de9bb3cc8")
+	)
+	(embedded_fonts no)
+)

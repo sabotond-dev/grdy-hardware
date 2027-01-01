@@ -1,0 +1,141 @@
+(footprint "FP_OLED"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Window for a 0.91 inch OLED, 128 x 32 dots")
+	(tags "grdy front panel")
+	(property "Reference" "REF**"
+		(at 0 6 0)
+		(layer "B.SilkS")
+		(uuid "153dee5b-b981-4fc1-a39e-623692fddb32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Value" "FP_OLED"
+		(at 0 12.3 0)
+		(layer "F.Fab")
+		(uuid "e9964d33-76db-463d-a04b-4493f07c053d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3d352a69-3290-4c8e-a315-9b7bdac4a0f6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "49f5d6ba-0695-43ff-a205-f081c8f597b0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_arc
+		(start -12.8 -3)
+		(mid -12.507107 -3.707107)
+		(end -11.8 -4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "f395f2ab-f59d-4bdd-a640-aee14617d59f")
+	)
+	(fp_arc
+		(start 11.8 -4)
+		(mid 12.507107 -3.707107)
+		(end 12.8 -3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "fe0ee495-39c7-4893-a509-1c3ecb5abe27")
+	)
+	(fp_arc
+		(start 12.8 3)
+		(mid 12.507107 3.707107)
+		(end 11.8 4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "3124a086-6512-417d-ad60-fe171e5c18aa")
+	)
+	(fp_arc
+		(start -11.8 4)
+		(mid -12.507107 3.707107)
+		(end -12.8 3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "d9423550-4f9a-4561-a49c-8db38dbc098c")
+	)
+	(fp_line
+		(start -11.8 -4)
+		(end 11.8 -4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "dcaaf695-258e-4151-aca9-b0bccfc28216")
+	)
+	(fp_line
+		(start 12.8 -3)
+		(end 12.8 3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a1fe76f9-a7fc-4dd4-abae-db31a6c7408f")
+	)
+	(fp_line
+		(start 11.8 4)
+		(end -11.8 4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a9849dea-7d11-4624-aa27-e88c61b230e7")
+	)
+	(fp_line
+		(start -12.8 3)
+		(end -12.8 -3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b8bbd608-90da-4900-a89f-b0fcabac040e")
+	)
+	(embedded_fonts no)
+)

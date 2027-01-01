@@ -1,0 +1,283 @@
+(footprint "FP_TOUCHSTRIP"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Touch strip, four fields on the underside, felt through the panel. No copper around it, which would hide the finger")
+	(tags "grdy front panel")
+	(property "Reference" "REF**"
+		(at 0 -9.6 0)
+		(layer "B.SilkS")
+		(uuid "9b88cde8-8e18-40d8-aff1-7ccab9789bcb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Value" "FP_TOUCHSTRIP"
+		(at 0 -3.3 0)
+		(layer "F.Fab")
+		(uuid "95855031-7812-4127-a87c-85f3f418835f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82d5ea6f-fbe6-4ea5-ac7a-203a24ef29f9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3866e650-a810-42e0-abcb-6e518d9c2bbb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_arc
+		(start -23.4 0)
+		(mid -22.374874 -2.474874)
+		(end -19.9 -3.5)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "504fa9f0-e23f-457f-a87b-e50cd7750008")
+	)
+	(fp_arc
+		(start 19.9 -3.5)
+		(mid 22.374874 -2.474874)
+		(end 23.4 0)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "44d820f0-9bdf-45b5-a9b3-8b80f375335d")
+	)
+	(fp_arc
+		(start 23.4 0)
+		(mid 22.374874 2.474874)
+		(end 19.9 3.5)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "21bafc96-c6a5-431e-ac2b-cf5e9f937df3")
+	)
+	(fp_arc
+		(start -19.9 3.5)
+		(mid -22.374874 2.474874)
+		(end -23.4 0)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "57777804-7bed-4ba8-a32f-8b17f2600dc9")
+	)
+	(fp_line
+		(start -19.9 -3.5)
+		(end 19.9 -3.5)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4dc946fc-7e47-474a-a7a4-8059b594100b")
+	)
+	(fp_line
+		(start 19.9 3.5)
+		(end -19.9 3.5)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7e3bfeb7-c0f8-4783-afc3-a26c24f4fc47")
+	)
+	(pad "1" smd custom
+		(at -17.25 0)
+		(size 1.5 1.5)
+		(layers "B.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -5.75 -4.5) (xy -5.75 4.5) (xy 1.283741 4.5) (xy 1.283741 4.3) (xy 8.283741 3.2) (xy 8.283741 2.8)
+					(xy 1.283741 1.7) (xy 1.283741 1.3) (xy 8.283741 0.2) (xy 8.283741 -0.2) (xy 1.283741 -1.3) (xy 1.283741 -1.7)
+					(xy 8.283741 -2.8) (xy 8.283741 -3.2) (xy 1.283741 -4.3) (xy 1.283741 -4.5) (xy 1 -4.5) (xy 1 -7.1)
+					(xy -1 -7.1) (xy -1 -4.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "debf8ac7-c939-4135-ab73-576d21cf4b1b")
+	)
+	(fp_rect
+		(start -18.25 -7.1)
+		(end -16.25 -4.7)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "8edcda4b-01df-45f8-ac8b-ac5f0e0fb405")
+	)
+	(pad "2" smd custom
+		(at -5.75 0)
+		(size 1.5 1.5)
+		(layers "B.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -8.283741 -4.5) (xy -8.283741 -4.3) (xy -1.283741 -3.2) (xy -1.283741 -2.8) (xy -8.283741 -1.7) (xy -8.283741 -1.3)
+					(xy -1.283741 -0.2) (xy -1.283741 0.2) (xy -8.283741 1.3) (xy -8.283741 1.7) (xy -1.283741 2.8) (xy -1.283741 3.2)
+					(xy -8.283741 4.3) (xy -8.283741 4.5) (xy 1.283741 4.5) (xy 1.283741 4.3) (xy 8.283741 3.2) (xy 8.283741 2.8)
+					(xy 1.283741 1.7) (xy 1.283741 1.3) (xy 8.283741 0.2) (xy 8.283741 -0.2) (xy 1.283741 -1.3) (xy 1.283741 -1.7)
+					(xy 8.283741 -2.8) (xy 8.283741 -3.2) (xy 1.283741 -4.3) (xy 1.283741 -4.5) (xy 1 -4.5) (xy 1 -7.1)
+					(xy -1 -7.1) (xy -1 -4.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "cef22d04-e648-4c07-a992-85cb21de6411")
+	)
+	(fp_rect
+		(start -6.75 -7.1)
+		(end -4.75 -4.7)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "523ec416-fec4-493e-aed9-6dbb9f9b846a")
+	)
+	(pad "3" smd custom
+		(at 5.75 0)
+		(size 1.5 1.5)
+		(layers "B.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -8.283741 -4.5) (xy -8.283741 -4.3) (xy -1.283741 -3.2) (xy -1.283741 -2.8) (xy -8.283741 -1.7) (xy -8.283741 -1.3)
+					(xy -1.283741 -0.2) (xy -1.283741 0.2) (xy -8.283741 1.3) (xy -8.283741 1.7) (xy -1.283741 2.8) (xy -1.283741 3.2)
+					(xy -8.283741 4.3) (xy -8.283741 4.5) (xy 1.283741 4.5) (xy 1.283741 4.3) (xy 8.283741 3.2) (xy 8.283741 2.8)
+					(xy 1.283741 1.7) (xy 1.283741 1.3) (xy 8.283741 0.2) (xy 8.283741 -0.2) (xy 1.283741 -1.3) (xy 1.283741 -1.7)
+					(xy 8.283741 -2.8) (xy 8.283741 -3.2) (xy 1.283741 -4.3) (xy 1.283741 -4.5) (xy 1 -4.5) (xy 1 -7.1)
+					(xy -1 -7.1) (xy -1 -4.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "abd6093c-1543-4875-aa29-2151912032cf")
+	)
+	(fp_rect
+		(start 4.75 -7.1)
+		(end 6.75 -4.7)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "6c879eb9-9f1e-43f6-aebb-fe11d5110eec")
+	)
+	(pad "4" smd custom
+		(at 17.25 0)
+		(size 1.5 1.5)
+		(layers "B.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -8.283741 -4.5) (xy -8.283741 -4.3) (xy -1.283741 -3.2) (xy -1.283741 -2.8) (xy -8.283741 -1.7) (xy -8.283741 -1.3)
+					(xy -1.283741 -0.2) (xy -1.283741 0.2) (xy -8.283741 1.3) (xy -8.283741 1.7) (xy -1.283741 2.8) (xy -1.283741 3.2)
+					(xy -8.283741 4.3) (xy -8.283741 4.5) (xy 5.75 4.5) (xy 5.75 -4.5) (xy 1 -4.5) (xy 1 -7.1)
+					(xy -1 -7.1) (xy -1 -4.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "980c75b7-996f-4214-a245-b10b9b21cfe0")
+	)
+	(fp_rect
+		(start 16.25 -7.1)
+		(end 18.25 -4.7)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "652fde46-9880-4e87-aff8-4ff46d5da894")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "8413a685-86f5-4453-a010-3805ac199966")
+		(name "touch strip")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -24.5 -8.6) (xy 24.5 -8.6) (xy 24.5 6) (xy -24.5 6)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
