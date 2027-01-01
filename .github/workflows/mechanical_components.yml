@@ -1,0 +1,86 @@
+name: mechanical_components
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mechanical_components.yml'
+      - '.github/workflows/deploy_nightly_release.yml'
+      - '.github/workflows/cadquery_export.py'
+      - '.github/workflows/openscad_preview.sh'
+      - 'Mechanical/Design/**'
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  cadquery-export:
+    name: cadquery export
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+        - 'Mechanical/Design/PLASTIC_GRDY_ARM/PLASTIC_GRDY_ARM.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_AXLE/PLASTIC_GRDY_AXLE.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_BOARD_SUPPORT/PLASTIC_GRDY_BOARD_SUPPORT.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_CRANK_BLOCK/PLASTIC_GRDY_CRANK_BLOCK.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_DRONE_BUTTON/PLASTIC_GRDY_DRONE_BUTTON.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_FRONT_PANEL/PLASTIC_GRDY_FRONT_PANEL.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_HANDLE/PLASTIC_GRDY_HANDLE.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_JACK_HOLDER/PLASTIC_GRDY_JACK_HOLDER.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_KEY_PLATE/PLASTIC_GRDY_KEY_PLATE.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_KNOB/PLASTIC_GRDY_KNOB.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_MAGNET_PLUG/PLASTIC_GRDY_MAGNET_PLUG.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_SLEEVE/PLASTIC_GRDY_SLEEVE.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_STRIP_PLATE/PLASTIC_GRDY_STRIP_PLATE.py'
+        - 'Mechanical/Design/PLASTIC_GRDY_WHEEL/PLASTIC_GRDY_WHEEL.py'
+        - 'Mechanical/Design/PURCHASED_GRDY/PURCHASED_GRDY.py'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Install dependencies
+      run: |
+        pip install cadquery
+        sudo apt-get update
+        sudo apt-get install -y openscad xvfb fonts-liberation
+
+    - name: Run cadquery export
+      run: |
+        mkdir -p temp
+        python ./.github/workflows/cadquery_export.py "${{ matrix.script }}" temp
+
+    - name: Generate Preview PNG
+      run: |
+        ./.github/workflows/openscad_preview.sh
+
+    - name: Set Date
+      run: echo "action_date=$(date +'%Y-%m-%d-%H%M')" >> $GITHUB_ENV
+
+    - name: Set artifact name
+      run: echo "artifact_name=$(basename "${{ matrix.script }}" .py)" >> $GITHUB_ENV
+
+    - name: Zip generated artifacts
+      run: |
+        cd temp
+        zip "${{ env.artifact_name }}.zip" *.step *.stl || true
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: "result_${{ env.artifact_name }}_${{ env.action_date }}"
+        path: |
+          temp/${{ env.artifact_name }}.zip
+          temp/*.png
+        if-no-files-found: warn
+
+  deploy-results:
+    needs: cadquery-export
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy_nightly_release.yml
+    with:
+      release_name: "Nightly Mechanical"
+      tag_name: "nightly-mechanical"
+    secrets: inherit
