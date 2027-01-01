@@ -1,14 +1,18 @@
 # GRDY
 
-A hurdy-gurdy as a Grid module. The crank is the bow: turn it and it sounds, stop and it is silent, and a short push from the wrist makes it buzz. Eight pressure-sensitive keys play the melody, two drones sound under it. It sends MIDI, has a synth of its own with a jack and USB-C audio, and docks like any other module.
+A hurdy-gurdy that snaps onto your Grid.
+
+The idea comes from my love for the tekerőlant, the Hungarian hurdy-gurdy. You turn a crank with one hand and play little keys with the other, and if you jerk the crank it starts to rasp (we call that recsegés). Around Szentes and Csongrád people still dance to it. It's a piece of Hungarian heritage and Grid comes from Budapest, so I figured the two should get along.
 
 <img src="Documentation/Pictures/GRDY.jpg" width="640">
 
-*How the finished module could look. The prototype described here has its crank and its front panel printed.*
+*What I hope it ends up looking like. The prototype in here gets a printed crank and a printed front panel, so don't expect it to be this pretty.*
 
-**This is a concept. Nothing of it has been built, printed or measured yet.** Please check everything before you order or solder. What is still unknown stands at the end of the [specification](Documentation/GRDY%20Specification%20%28EN%29.md#what-nobody-knows-yet).
+It works a lot like the old one. The faster you crank the louder it gets, and when you stop, so does the sound. Give the crank a quick push and it buzzes. There are eight keys for the melody that feel how deep you press them, two buttons for the drones, a touch strip and a small screen. It makes the sound itself, you get it from the jack on top or over USB-C, and it sends MIDI and clicks onto your other modules like any Grid does.
 
-Housing, main board and interface boards come from [grid-hardware](https://github.com/intechstudio/grid-hardware) and stay as they are. Folders, part numbers and exports follow that repository too.
+Heads up before you order or solder anything: nobody has built one yet. So far it's all drawings and numbers, so please double-check them. The stuff I'm not sure about is at the [end of the specification](Documentation/GRDY%20Specification%20%28EN%29.md#what-nobody-knows-yet).
+
+The housing, the main board and the interface boards come straight from [grid-hardware](https://github.com/intechstudio/grid-hardware) and I haven't changed a thing on them. Folders, part numbers and exports work like over there too.
 
 Licence: GPL3
 
